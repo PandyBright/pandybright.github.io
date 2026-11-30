@@ -23,7 +23,7 @@ redirect_from:
 
 ## Background {#background}
 
-I received my master's degree in Artificial Intelligence from CUHK and earned a B.Eng. in Computer Science from [Harbin Institute of Technology, Shenzhen (HITSZ)](https://www.hitsz.edu.cn/){:target="_blank" rel="noopener noreferrer"} under the supervision of Academician Fang Binxing. I was also an exchange student at the [National University of Singapore (NUS)](https://nus.edu.sg/){:target="_blank" rel="noopener noreferrer"}, supervised by [Colin Tan Keng Yan](https://www.comp.nus.edu.sg/cs/people/ctank/){:target="_blank" rel="noopener noreferrer"} and [Boyd Anderson](https://www.comp.nus.edu.sg/cs/people/boyd/){:target="_blank" rel="noopener noreferrer"}.
+I received my master's degree in Artificial Intelligence from CUHK and earned a B.Eng. in Computer Science from [Harbin Institute of Technology, Shenzhen (HITSZ)](https://www.hitsz.edu.cn/){:target="_blank" rel="noopener noreferrer"} under the supervision of [Prof. Zhaoquan Gu](https://homepage.hit.edu.cn/guzhaoquan){:target="_blank" rel="noopener noreferrer"}. I was also an exchange student at the [National University of Singapore (NUS)](https://nus.edu.sg/){:target="_blank" rel="noopener noreferrer"}, supervised by [Assoc. Prof. Colin Tan Keng Yan](https://www.comp.nus.edu.sg/cs/people/ctank/){:target="_blank" rel="noopener noreferrer"} and [Dr. Boyd Anderson](https://www.comp.nus.edu.sg/cs/people/boyd/){:target="_blank" rel="noopener noreferrer"}.
 
 My earlier research focused on the robustness of autonomous driving perception, particularly systems that combine 3D detection, segmentation, and depth estimation.
 
