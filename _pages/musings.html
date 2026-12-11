@@ -4,14 +4,14 @@ title: "碎碎念 · Musings"
 description: "Personal essays and their English translations."
 ---
 
-<ul class="home-updates musings-list">
+<ul class="musings-list">
   {% assign musings = site.musings | sort: 'date' | reverse %}
   {% for musing in musings %}
   <li>
-    <a href="{{ musing.url | relative_url }}">
-      <time datetime="{{ musing.date | date: '%Y-%m-%d' }}">{{ musing.date | date: '%Y-%m-%d' }}</time>
-      <span class="home-updates__title"><span lang="zh-Hans">{{ musing.title | escape }}</span><span class="musings-list__translation" lang="en">{{ musing.title_en | escape }}</span></span>
-      <span class="home-updates__arrow" aria-hidden="true">→</span>
+    <a class="musings-list__card" href="{{ musing.url | relative_url }}" data-spotlight>
+      {% include musing-time.html date=musing.date stacked=true %}
+      <span class="musings-list__title"><span lang="zh-Hans">{{ musing.title | escape }}</span><span class="musings-list__translation" lang="en">{{ musing.title_en | escape }}</span></span>
+      <span class="musings-list__arrow" aria-hidden="true">→</span>
     </a>
   </li>
   {% endfor %}

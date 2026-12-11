@@ -54,10 +54,10 @@ if (mascot) {
   });
 }
 
-const spotlight = document.querySelector("[data-spotlight]");
+const spotlights = document.querySelectorAll("[data-spotlight]");
 const pointerMotion = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 
-if (spotlight) {
+for (const spotlight of spotlights) {
   spotlight.addEventListener("pointermove", (event) => {
     if (!pointerMotion.matches || event.pointerType === "touch") return;
 

@@ -452,10 +452,154 @@ html[data-theme="dark"] {
   }
 }
 
-.musings-list__translation {
-  display: block;
-  color: var(--global-text-color);
-  font-size: 0.875em;
+.page__content a.musings-list__card,
+.page__content a.musings-list__card:is(:hover, :focus-visible) {
+  text-decoration: none;
+}
+
+.musings-list {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0;
+  margin-block: 1.4rem;
+  list-style: none;
+
+  > li {
+    margin: 0;
+  }
+
+  &__card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--global-border-color);
+    border-radius: 0.8rem;
+    background: linear-gradient(120deg, var(--site-accent-soft), var(--global-bg-color) 65%, var(--site-violet-soft));
+    color: var(--site-accent-strong);
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(12rem circle at var(--light-x, 50%) var(--light-y, 50%), var(--site-spotlight), transparent);
+      opacity: 0;
+      pointer-events: none;
+      content: "";
+    }
+
+    &:focus-visible,
+    &:hover {
+      border-color: var(--site-art-ink);
+      box-shadow: var(--site-card-shadow);
+      color: var(--site-accent-strong);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--site-accent);
+      outline-offset: 3px;
+    }
+
+    @include breakpoint($small) {
+      grid-template-columns: max-content minmax(0, 1fr) auto;
+      gap: 1.2rem;
+      padding: 1.2rem 1.4rem;
+    }
+  }
+
+  time {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.82em;
+    line-height: 1.35;
+    color: var(--global-text-color);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__clock {
+    font-size: 0.9em;
+  }
+
+  &__title {
+    grid-column: 1;
+    display: block;
+    min-width: 0;
+    font-size: 1.1em;
+    font-weight: 650;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+
+    @include breakpoint($small) {
+      grid-column: auto;
+      padding-inline-start: 1.2rem;
+      border-inline-start: 1px solid var(--global-border-color);
+    }
+  }
+
+  &__translation {
+    display: block;
+    color: var(--global-text-color);
+    font-size: 0.78em;
+    font-weight: 400;
+  }
+
+  &__arrow {
+    grid-column: -2;
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid var(--global-border-color);
+    border-radius: 50%;
+    color: var(--site-accent-strong);
+    background: var(--global-bg-color);
+
+    @include breakpoint($small) {
+      grid-row: 1;
+    }
+  }
+
+  &__card:is(:hover, :focus-visible) &__arrow {
+    border-color: var(--site-art-ink);
+    background: var(--site-violet-soft);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &__card {
+      transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+
+      &::before {
+        transition: opacity 200ms ease-out;
+      }
+
+      &.has-spotlight::before,
+      &:focus-visible::before {
+        opacity: 1;
+      }
+
+      &:hover,
+      &:focus-visible {
+        transform: translateY(-3px);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+
+    &__arrow {
+      transition: transform 200ms ease-out, background-color 200ms ease-out, border-color 200ms ease-out;
+    }
+
+    &__card:is(:hover, :focus-visible) &__arrow {
+      transform: translateX(3px);
+    }
+  }
 }
 
 .musing__back {

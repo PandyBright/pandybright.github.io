@@ -23,6 +23,7 @@ redirect_from:
 
 ## Background {#background}
 
+{% comment %}Jingwei avatar cropped from https://zh.moegirl.org.cn/File:精卫1.png {% endcomment %}
 {% include character-stamp.html url='/musings/' image='/assets/jingwei.webp' label='Read Jingwei’s Musings' hint='Musings' %}
 
 I received my master's degree in Artificial Intelligence from CUHK and earned a B.Eng. in Computer Science from [Harbin Institute of Technology, Shenzhen (HITSZ)](https://www.hitsz.edu.cn/){:target="_blank" rel="noopener noreferrer"} under the supervision of [Prof. Zhaoquan Gu](https://homepage.hit.edu.cn/guzhaoquan){:target="_blank" rel="noopener noreferrer"}. I was also an exchange student at the [National University of Singapore (NUS)](https://nus.edu.sg/){:target="_blank" rel="noopener noreferrer"}, supervised by [Prof. Colin Tan Keng Yan](https://www.comp.nus.edu.sg/cs/people/ctank/){:target="_blank" rel="noopener noreferrer"} and [Dr. Boyd Anderson](https://www.comp.nus.edu.sg/cs/people/boyd/){:target="_blank" rel="noopener noreferrer"}.

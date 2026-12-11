@@ -1,0 +1,10 @@
+{% comment %}Jekyll runs in UTC. Display essay timestamps in Hong Kong time (UTC+8).{% endcomment %}
+{% assign hong_kong_date = include.date | date: '%s' | plus: 28800 %}
+<time datetime="{{ hong_kong_date | date: '%Y-%m-%dT%H:%M:%S+08:00' }}" title="Hong Kong time (UTC+8)">
+  {% if include.stacked %}
+    <span>{{ hong_kong_date | date: '%b %-d, %Y' }}</span>
+    <span class="musings-list__clock">{{ hong_kong_date | date: '%-I:%M %p' }}</span>
+  {% else %}
+    {{ hong_kong_date | date: '%b %-d, %Y · %-I:%M %p' }}
+  {% endif %}
+</time>
