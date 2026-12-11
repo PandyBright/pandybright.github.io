@@ -37,6 +37,8 @@ layout: default
                   <span class="home-orbit__core" aria-hidden="true"></span>
                 </button>
               </div>
+            {% elsif page.collection == 'musings' and page.title_en %}
+              <h1 class="page__title" itemprop="headline"><span lang="zh-Hans">{{ page.title | escape }}</span> · <span lang="en">{{ page.title_en | escape }}</span></h1>
             {% else %}
               <h1 class="page__title" itemprop="headline"{% if page.url == '/guestbook/' %} data-guestbook-title{% endif %}>{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
             {% endif %}
