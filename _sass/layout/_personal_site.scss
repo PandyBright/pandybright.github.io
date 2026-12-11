@@ -377,6 +377,7 @@ html[data-theme="dark"] {
   }
 }
 
+.home-background,
 .home-updates-section {
   position: relative;
 
@@ -385,7 +386,7 @@ html[data-theme="dark"] {
   }
 }
 
-.guestbook-stamp {
+.home-stamp {
   position: absolute;
   inset: -0.45rem 0 auto auto;
 
@@ -430,12 +431,12 @@ html[data-theme="dark"] {
     visibility: hidden;
   }
 
-  a:focus-visible .guestbook-stamp__hint {
+  a:focus-visible .home-stamp__hint {
     visibility: visible;
   }
 
   @media (any-hover: hover) {
-    a:hover .guestbook-stamp__hint {
+    a:hover .home-stamp__hint {
       visibility: visible;
     }
   }
@@ -449,6 +450,36 @@ html[data-theme="dark"] {
       transform: translateY(-2px) rotate(-8deg);
     }
   }
+}
+
+.musings-list__translation {
+  display: block;
+  color: var(--global-text-color);
+  font-size: 0.875em;
+}
+
+.musing__back {
+  font-size: 0.875em;
+}
+
+.musing__text {
+  max-width: 70ch;
+  margin-block: 1.25rem 2rem;
+
+  p {
+    line-height: 1.8;
+  }
+
+  @include breakpoint($small) {
+    p {
+      text-align: justify;
+      hyphens: auto;
+    }
+  }
+}
+
+.musing__translation {
+  margin-top: 2rem;
 }
 
 .guestbook__title-avatar {

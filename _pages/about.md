@@ -23,6 +23,8 @@ redirect_from:
 
 ## Background {#background}
 
+{% include character-stamp.html url='/musings/' image='/assets/jingwei.webp' label='Read Jingwei’s Musings' hint='Musings' %}
+
 I received my master's degree in Artificial Intelligence from CUHK and earned a B.Eng. in Computer Science from [Harbin Institute of Technology, Shenzhen (HITSZ)](https://www.hitsz.edu.cn/){:target="_blank" rel="noopener noreferrer"} under the supervision of [Prof. Zhaoquan Gu](https://homepage.hit.edu.cn/guzhaoquan){:target="_blank" rel="noopener noreferrer"}. I was also an exchange student at the [National University of Singapore (NUS)](https://nus.edu.sg/){:target="_blank" rel="noopener noreferrer"}, supervised by [Prof. Colin Tan Keng Yan](https://www.comp.nus.edu.sg/cs/people/ctank/){:target="_blank" rel="noopener noreferrer"} and [Dr. Boyd Anderson](https://www.comp.nus.edu.sg/cs/people/boyd/){:target="_blank" rel="noopener noreferrer"}.
 
 My earlier research focused on the robustness of autonomous driving perception, particularly systems that combine 3D detection, segmentation, and depth estimation.
@@ -33,12 +35,7 @@ My earlier research focused on the robustness of autonomous driving perception, 
 
 ## Recent Updates {#news}
 
-<div class="guestbook-stamp">
-  <a href="{{ '/guestbook/' | relative_url }}" aria-label="Leave a note in Xiaoyu’s guestbook">
-    <img src="{{ '/assets/xiaoyu.webp' | relative_url }}" width="44" height="44" alt="">
-    <span class="guestbook-stamp__hint" aria-hidden="true">Leave a note</span>
-  </a>
-</div>
+{% include character-stamp.html url='/guestbook/' image='/assets/xiaoyu.webp' label='Leave a note in Xiaoyu’s guestbook' hint='Leave a note' %}
 
 <ul class="home-updates">
 {% for update in site.talks reversed limit:3 %}

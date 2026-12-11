@@ -1,0 +1,9 @@
+name = "pandybright-musing-comments"
+main = "worker.mjs"
+compatibility_date = "2026-11-25"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pandybright-musing-comments"
+database_id = "633eb3e0-ad96-4720-bba9-d72f0e053989"

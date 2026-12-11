@@ -18,6 +18,7 @@ url                      : https://pandybright.github.io # The base hostname & p
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "academicpages/academicpages.github.io"
 guestbook_api            : https://pandybright-guestbook.pages.dev/api/guestbook
+musing_comments_api      : https://pandybright-musing-comments.pages.dev/api/musing-comments
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -180,6 +181,7 @@ exclude:
   - Gemfile
   - Gruntfile.js
   - guestbook-worker
+  - musing-comments-worker
   - gulpfile.js
   - LICENSE
   - local
@@ -231,6 +233,9 @@ collections:
   talks:
     output: true
     permalink: /:collection/:path/
+  musings:
+    output: true
+    permalink: /musings/:path/
 
 
 # These settings control how pages and collections are included in the site
@@ -288,6 +293,12 @@ defaults:
       layout: talk
       author_profile: true
       share: true
+  - scope:
+      path: ""
+      type: musings
+    values:
+      layout: musing
+      author_profile: true
 
 
 # Sass/SCSS

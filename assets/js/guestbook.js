@@ -1,7 +1,10 @@
 const guestbook = document.querySelector("[data-guestbook-api]");
-const api = guestbook.dataset.guestbookApi;
+const api = guestbook?.dataset.guestbookApi;
 
 if (api) {
+  const essayComments = guestbook.hasAttribute("data-essay-comments");
+  const messageKind = essayComments ? "comment" : "note";
+  const entryHeading = essayComments ? "Comments" : "Visitor notes";
   const title = document.querySelector("[data-guestbook-title]");
   const form = guestbook.querySelector(".guestbook__form");
   const replyTemplate = form.cloneNode(true);
@@ -17,7 +20,7 @@ if (api) {
   const requestTimeout = 15000;
   const visibleReplies = 1;
   const deviceKeyStorage = "pandybright-guestbook-device";
-  const voterKeyStorage = "pandybright-guestbook-voter";
+  const voterKeyStorage = essayComments ? "pandybright-musing-voter" : "pandybright-guestbook-voter";
   let ownerKey;
   let voterKey;
   let isOwner = false;
@@ -230,15 +233,16 @@ if (api) {
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "guestbook__delete";
-    remove.setAttribute("aria-label", `Delete ${kind}`);
-    remove.title = `Delete ${kind}`;
+    const label = kind === "note" ? messageKind : kind;
+    remove.setAttribute("aria-label", `Delete ${label}`);
+    remove.title = `Delete ${label}`;
     remove.innerHTML = '<i class="fas fa-trash-alt" aria-hidden="true"></i>';
     remove.addEventListener("click", () => {
       if (!isOwner || confirmation.open) return;
       pendingDeletion = { target, item, button: remove };
-      confirmTitle.textContent = `Delete this ${kind}?`;
+      confirmTitle.textContent = `Delete this ${label}?`;
       confirmDescription.textContent = kind === "note"
-        ? "The note and all of its replies will be permanently deleted."
+        ? `The ${label} and all of its replies will be permanently deleted.`
         : "This reply will be permanently deleted. Responses to it will stay in the thread.";
       confirmation.returnValue = "";
       confirmation.showModal();
@@ -276,7 +280,7 @@ if (api) {
       refresh.focus();
       await loadEntries();
     } catch {
-      actionStatus.textContent = `Could not confirm the ${target.kind} was deleted. Try refreshing the notes.`;
+      actionStatus.textContent = `Could not confirm the ${target.kind === "note" ? messageKind : "reply"} was deleted. Try Refresh.`;
     } finally {
       button.disabled = false;
     }
@@ -363,7 +367,7 @@ if (api) {
   async function loadEntries() {
     const load = ++latestLoad;
     refresh.disabled = true;
-    listStatus.textContent = "Loading visitor notes…";
+    listStatus.textContent = `Loading ${entryHeading.toLowerCase()}…`;
 
     try {
       const response = ownerKey || voterKey
@@ -379,9 +383,9 @@ if (api) {
         firstEntriesLoaded = true;
         scrollToLinkedEntry();
       }
-      listStatus.textContent = entries.length ? "" : "No notes yet. Say hello!";
+      listStatus.textContent = entries.length ? "" : `No ${messageKind}s yet.`;
     } catch {
-      if (load === latestLoad) listStatus.textContent = "Visitor notes are temporarily unavailable. Try Refresh.";
+      if (load === latestLoad) listStatus.textContent = `${entryHeading} are temporarily unavailable. Try Refresh.`;
     } finally {
       if (load === latestLoad) refresh.disabled = false;
     }
@@ -428,7 +432,7 @@ if (api) {
         return;
       }
       if (submit.disabled) return;
-      const kind = parent ? "reply" : "note";
+      const kind = parent ? "reply" : messageKind;
 
       submit.disabled = true;
       message.readOnly = true;
@@ -439,7 +443,7 @@ if (api) {
         const response = await send({ message: text, ...parent, ownerKey });
 
         if (response.status === 429) {
-          postStatus.textContent = "Please wait a minute before posting another note.";
+          postStatus.textContent = `Please wait a minute before posting another ${kind}.`;
           return;
         }
         if (response.status === 404 && parent) {
@@ -460,7 +464,7 @@ if (api) {
         onPosted?.();
         await loadEntries();
       } catch {
-        postStatus.textContent = `Could not confirm your ${kind} was posted. Your draft is still here. Check Visitor notes before trying again.`;
+        postStatus.textContent = `Could not confirm your ${kind} was posted. Your draft is still here. Check ${entryHeading} before trying again.`;
       } finally {
         submit.disabled = false;
         message.readOnly = false;

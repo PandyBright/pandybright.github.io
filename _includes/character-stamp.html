@@ -1,0 +1,6 @@
+<div class="home-stamp">
+  <a href="{{ include.url | relative_url }}" aria-label="{{ include.label | escape }}">
+    <img src="{{ include.image | relative_url }}" width="44" height="44" alt="">
+    <span class="home-stamp__hint" aria-hidden="true">{{ include.hint | escape }}</span>
+  </a>
+</div>

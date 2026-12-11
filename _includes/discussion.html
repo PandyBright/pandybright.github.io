@@ -1,0 +1,85 @@
+{% if include.essay %}
+  {% assign api = site.musing_comments_api %}
+  {% if api %}
+    {% assign essay = include.essay | uri_escape %}
+    {% assign api = api | append: '?essay=' | append: essay %}
+  {% endif %}
+{% else %}
+  {% assign api = site.guestbook_api %}
+{% endif %}
+{% assign owner_avatar = site.author.avatar %}
+{% unless owner_avatar contains '://' %}
+  {% assign owner_avatar = owner_avatar | prepend: '/images/' | relative_url %}
+{% endunless %}
+<div class="guestbook" data-guestbook-api="{{ api | escape }}"
+     data-owner-name="{{ site.author.name | escape }}" data-owner-avatar="{{ owner_avatar | escape }}"{% if include.essay %} data-essay-comments{% endif %}>
+  <section class="guestbook__compose" aria-labelledby="guestbook-compose-title">
+    <div class="guestbook__intro">
+      {% if include.essay %}
+      <img src="{{ '/assets/jingwei.webp' | relative_url }}" width="96" height="96" alt="">
+      <div>
+        <h2 id="guestbook-compose-title" data-guestbook-title>Leave a comment</h2>
+        {% if api %}
+        <p class="guestbook__help" id="guestbook-help">Your comment and approximate location will be public.</p>
+        {% endif %}
+      </div>
+      {% else %}
+      <img src="{{ '/assets/xiaoyu.webp' | relative_url }}" width="96" height="96" alt="Fan illustration of Xiaoyu from Fei Ren Zai">
+      <div>
+        <h2 id="guestbook-compose-title">Leave a note</h2>
+        <p>Say hello, share a thought, or just drop an emoji.</p>
+        {% if api %}
+        <p class="guestbook__help" id="guestbook-help">Your note and approximate location will be public.</p>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+
+    {% if api %}
+    <form class="guestbook__form" method="post" hidden>
+      <label for="guestbook-message">Message</label>
+      <textarea id="guestbook-message" rows="4" maxlength="500" required aria-describedby="guestbook-help" placeholder="Write something…"></textarea>
+      <div class="guestbook__tools">
+        <div class="guestbook__emoji" role="group" aria-label="Add an emoji">
+          <button type="button" aria-label="Insert waving hand">👋</button>
+          <button type="button" aria-label="Insert rabbit">🐰</button>
+          <button type="button" aria-label="Insert sparkles">✨</button>
+          <button type="button" aria-label="Insert red heart">❤️</button>
+          <button type="button" aria-label="Insert camera">📷</button>
+          <button type="button" aria-label="Insert smiling face">😊</button>
+        </div>
+        <span class="guestbook__count" aria-hidden="true">0 / 500</span>
+      </div>
+      <button class="btn guestbook__submit" type="submit">{% if include.essay %}Post comment{% else %}Post note{% endif %}</button>
+      <p class="guestbook__status" data-post-status role="status"></p>
+    </form>
+
+    <noscript><p>{% if include.essay %}Enable JavaScript to read and post comments on this essay.{% else %}Enable JavaScript to write a note and read the guestbook on this page.{% endif %}</p></noscript>
+    {% else %}
+    <p class="guestbook__help">Posting is temporarily unavailable.</p>
+    {% endif %}
+  </section>
+
+  {% if api %}
+  <section class="guestbook__entries" aria-labelledby="guestbook-entries-title">
+    <div class="guestbook__entries-head">
+      <h2 id="guestbook-entries-title">{% if include.essay %}Comments{% else %}Visitor notes{% endif %}</h2>
+      <button class="guestbook__refresh" type="button" hidden>Refresh</button>
+    </div>
+    <p class="guestbook__status" data-list-status role="status"></p>
+    <p class="guestbook__status" data-action-status role="status"></p>
+    <ol class="guestbook__list"></ol>
+  </section>
+
+  <dialog class="guestbook__confirmation" aria-labelledby="guestbook-delete-title" aria-describedby="guestbook-delete-description">
+    <form method="dialog">
+      <h2 id="guestbook-delete-title">Delete this message?</h2>
+      <p id="guestbook-delete-description"></p>
+      <div class="guestbook__confirm-actions">
+        <button class="guestbook__refresh" value="cancel" autofocus>Cancel</button>
+        <button class="guestbook__refresh guestbook__confirm-delete" value="delete">Delete</button>
+      </div>
+    </form>
+  </dialog>
+  {% endif %}
+</div>

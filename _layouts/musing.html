@@ -1,0 +1,12 @@
+---
+layout: single
+---
+
+<p class="musing__back"><a href="{{ '/musings/' | relative_url }}"><span aria-hidden="true">← </span><span lang="zh-Hans">全部随笔</span> · All musings</a></p>
+
+<div class="musing__text">
+  {{ content }}
+</div>
+
+{% assign essay = page.url | split: '/' | last %}
+{% include discussion.html essay=essay %}
